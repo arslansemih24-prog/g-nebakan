@@ -7,14 +7,13 @@
 <style>
   :root {
     --bg: #111827;
-    --bg-elevated: #1f2937;
     --bg-glass: rgba(17, 24, 39, 0.88);
     --accent: #f59e0b;
     --accent-hover: #fbbf24;
     --text: #f9fafb;
     --text-muted: #9ca3af;
     --border: rgba(255, 255, 255, 0.1);
-    --shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -44,12 +43,7 @@
     z-index: 40;
     gap: 10px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-badge {
     width: 34px; height: 34px;
     border-radius: 10px;
@@ -57,40 +51,15 @@
     color: #111827;
     font-weight: 800;
     font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
   }
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .brand-title {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .brand-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .toolbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .btn {
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid var(--border);
@@ -99,12 +68,8 @@
     padding: 0 10px;
     border-radius: 9px;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 13px; font-weight: 500;
     transition: all 0.18s ease;
   }
   .btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255,255,255,0.22); }
@@ -121,36 +86,28 @@
   /* Main Stage */
   .stage-wrap {
     position: fixed;
-    top: 56px;
-    bottom: 62px;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: 56px; bottom: 62px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
     overflow: hidden;
     touch-action: none;
   }
   .viewport {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
     position: relative;
     overflow: hidden;
     cursor: grab;
+    perspective: 2400px;
   }
   .viewport.grabbing { cursor: grabbing; }
 
   .book-container {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     transform-origin: center center;
     transition: transform 0.18s ease-out;
     will-change: transform;
+    transform-style: preserve-3d;
   }
   .book-container.no-transition { transition: none; }
 
@@ -159,66 +116,133 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    border-radius: 6px;
+    border-radius: 5px;
     box-shadow: var(--shadow);
     background: #fff;
-    overflow: hidden;
-    animation: fadeInPage 0.24s ease;
-  }
-  @keyframes fadeInPage {
-    from { opacity: 0.35; transform: scale(0.985); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .spread.flip-next { animation: flipNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-  .spread.flip-prev { animation: flipPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes flipNext {
-    0% { opacity: 0.4; transform: perspective(1400px) rotateY(-8deg) translateX(24px); }
-    100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) translateX(0); }
-  }
-  @keyframes flipPrev {
-    0% { opacity: 0.4; transform: perspective(1400px) rotateY(8deg) translateX(-24px); }
-    100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) translateX(0); }
+    transform-style: preserve-3d;
   }
 
   .page-slot {
     position: relative;
     background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     overflow: hidden;
   }
   .page-slot img {
     display: block;
-    max-height: calc(100vh - 146px);
-    width: auto;
-    height: auto;
-    max-width: 94vw;
+    max-height: calc(100vh - 148px);
+    width: auto; height: auto;
+    max-width: 92vw;
     object-fit: contain;
     pointer-events: none;
   }
   .spread.double .page-slot img {
-    max-width: 46vw;
+    max-width: 45vw;
   }
 
-  /* Spine shadow for double page spread */
+  /* Realistic center spine shadow in double page mode */
   .spread.double::after {
     content: "";
     position: absolute;
-    top: 0; bottom: 0;
-    left: 50%;
-    width: 34px;
+    top: 0; bottom: 0; left: 50%;
+    width: 38px;
     transform: translateX(-50%);
     background: linear-gradient(
       to right,
       rgba(0,0,0,0) 0%,
-      rgba(0,0,0,0.08) 38%,
-      rgba(0,0,0,0.22) 50%,
-      rgba(0,0,0,0.08) 62%,
+      rgba(0,0,0,0.09) 36%,
+      rgba(0,0,0,0.28) 50%,
+      rgba(0,0,0,0.09) 64%,
       rgba(0,0,0,0) 100%
     );
     pointer-events: none;
-    z-index: 5;
+    z-index: 6;
+  }
+
+  /* 3D Flipping Leaf Overlay */
+  .flip-leaf {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 20;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .flip-leaf.right-origin {
+    left: 0;
+    width: 50%;
+    transform-origin: right center;
+  }
+  .flip-leaf.left-origin {
+    left: 50%;
+    width: 50%;
+    transform-origin: left center;
+  }
+  .flip-leaf.single-origin {
+    left: 0;
+    width: 100%;
+    transform-origin: left center;
+  }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #fff;
+    overflow: hidden;
+  }
+  .flip-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .flip-face.back {
+    transform: rotateY(180deg);
+  }
+
+  /* Dynamic lighting sheen during 3D page turn */
+  .flip-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .flip-leaf.turning-next .flip-face.front::after {
+    background: linear-gradient(to left, rgba(0,0,0,0.22), rgba(0,0,0,0.02) 45%, rgba(255,255,255,0.18));
+  }
+  .flip-leaf.turning-next .flip-face.back::after {
+    background: linear-gradient(to right, rgba(0,0,0,0.22), rgba(0,0,0,0.02) 45%, rgba(255,255,255,0.15));
+  }
+  .flip-leaf.turning-prev .flip-face.front::after {
+    background: linear-gradient(to right, rgba(0,0,0,0.22), rgba(0,0,0,0.02) 45%, rgba(255,255,255,0.18));
+  }
+  .flip-leaf.turning-prev .flip-face.back::after {
+    background: linear-gradient(to left, rgba(0,0,0,0.22), rgba(0,0,0,0.02) 45%, rgba(255,255,255,0.15));
+  }
+
+  /* Shadow cast onto the page underneath */
+  .under-shadow {
+    position: absolute;
+    top: 0; bottom: 0;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.62s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .under-shadow.right-side {
+    left: 50%; width: 50%;
+    background: linear-gradient(to right, rgba(0,0,0,0.38), rgba(0,0,0,0.05) 55%, rgba(0,0,0,0));
+  }
+  .under-shadow.left-side {
+    left: 0; width: 50%;
+    background: linear-gradient(to left, rgba(0,0,0,0.38), rgba(0,0,0,0.05) 55%, rgba(0,0,0,0));
+  }
+  .under-shadow.full-side {
+    left: 0; width: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.42), rgba(0,0,0,0.06) 60%, rgba(0,0,0,0));
   }
 
   /* Side Navigation Arrows */
@@ -226,16 +250,13 @@
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
-    width: 46px;
-    height: 68px;
+    width: 46px; height: 68px;
     border-radius: 14px;
     background: rgba(17, 24, 39, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: #fff;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     z-index: 25;
     backdrop-filter: blur(8px);
     transition: all 0.2s ease;
@@ -260,60 +281,27 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 0 16px;
     z-index: 40;
     gap: 12px;
   }
-  .progress-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-  .page-indicator {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent-hover);
-    white-space: nowrap;
-    min-width: 78px;
-    text-align: center;
-  }
+  .progress-wrap { flex: 1; display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; }
+  .page-indicator { font-size: 13px; font-weight: 600; color: var(--accent-hover); white-space: nowrap; min-width: 78px; text-align: center; }
   .slider {
-    -webkit-appearance: none;
-    appearance: none;
-    flex: 1;
-    height: 6px;
-    border-radius: 999px;
+    -webkit-appearance: none; appearance: none;
+    flex: 1; height: 6px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.16);
-    outline: none;
-    cursor: pointer;
+    outline: none; cursor: pointer;
   }
   .slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid #fff;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #fff;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.4);
   }
-  .zoom-controls {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .zoom-val {
-    font-size: 12px;
-    color: var(--text-muted);
-    min-width: 42px;
-    text-align: center;
-  }
+  .zoom-controls { display: flex; align-items: center; gap: 4px; }
+  .zoom-val { font-size: 12px; color: var(--text-muted); min-width: 42px; text-align: center; }
   @media (max-width: 640px) {
     .zoom-val { display: none; }
     .bottombar { padding: 0 10px; gap: 6px; }
@@ -321,69 +309,40 @@
 
   /* Table of Contents Drawer */
   .drawer-backdrop {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: rgba(0,0,0,0.55);
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
+    z-index: 50; opacity: 0; pointer-events: none;
     transition: opacity 0.22s ease;
   }
   .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
   .drawer {
-    position: fixed;
-    top: 0; bottom: 0; left: 0;
+    position: fixed; top: 0; bottom: 0; left: 0;
     width: min(340px, 88vw);
     background: #111827;
     border-right: 1px solid var(--border);
     z-index: 60;
     transform: translateX(-100%);
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
   }
   .drawer.open { transform: translateX(0); }
-  .drawer-header {
-    padding: 16px 18px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .drawer-header { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
   .drawer-header h2 { font-size: 16px; font-weight: 700; color: var(--accent-hover); }
-  .drawer-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 10px;
-  }
+  .drawer-list { flex: 1; overflow-y: auto; padding: 10px; }
   .toc-item {
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 6px;
-    color: var(--text);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    width: 100%; text-align: left; background: transparent;
+    border: 1px solid transparent; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 6px; color: var(--text);
+    cursor: pointer; display: flex; align-items: center; gap: 12px;
     transition: all 0.15s ease;
   }
   .toc-item:hover { background: rgba(255,255,255,0.06); }
   .toc-item.active { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); }
   .toc-num {
-    width: 28px; height: 28px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.08);
-    color: var(--accent-hover);
-    font-weight: 700;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); color: var(--accent-hover);
+    font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .toc-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .toc-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
@@ -391,34 +350,19 @@
 
   /* Thumbnail Strip */
   .thumb-bar {
-    position: fixed;
-    left: 0; right: 0;
-    bottom: 62px;
-    height: 136px;
+    position: fixed; left: 0; right: 0; bottom: 62px; height: 136px;
     background: rgba(15, 23, 42, 0.96);
     border-top: 1px solid var(--border);
     z-index: 35;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px; padding: 10px 16px;
     overflow-x: auto;
-    transform: translateY(140px);
-    opacity: 0;
-    pointer-events: none;
+    transform: translateY(140px); opacity: 0; pointer-events: none;
     transition: all 0.25s ease;
   }
   .thumb-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .thumb-card {
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 8px;
-    border: 2px solid transparent;
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; padding: 4px; border-radius: 8px; border: 2px solid transparent;
     transition: all 0.15s ease;
   }
   .thumb-card:hover { background: rgba(255,255,255,0.08); }
@@ -429,21 +373,13 @@
 
   /* Toast hint */
   .toast {
-    position: fixed;
-    top: 70px;
-    left: 50%;
+    position: fixed; top: 70px; left: 50%;
     transform: translateX(-50%) translateY(-10px);
     background: rgba(17, 24, 39, 0.92);
     border: 1px solid rgba(245, 158, 11, 0.45);
-    color: var(--text);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    z-index: 45;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s ease;
-    white-space: nowrap;
+    color: var(--text); padding: 8px 16px; border-radius: 999px;
+    font-size: 12.5px; z-index: 45; opacity: 0; pointer-events: none;
+    transition: all 0.3s ease; white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -480,7 +416,7 @@
   </div>
 </header>
 
-<div class="toast" id="toast">Sayfaları çevirmek için kaydırın veya ok tuşlarını kullanın</div>
+<div class="toast" id="toast">3D Dergi Modu • Sayfaları çevirmek için kaydırın</div>
 
 <main class="stage-wrap">
   <button class="nav-arrow prev" id="btnPrev" aria-label="Önceki Sayfa">
@@ -534,12 +470,12 @@
   const TOC = [{"page": 1, "title": "Kapak — Günebakan Sayı 01", "tag": "Aralık 2026"}, {"page": 2, "title": "İç Kapak & Editörden Merhaba", "tag": "Giriş"}, {"page": 3, "title": "Ayın Yıldızları & Okuldan Manzaralar", "tag": "Başarı & Yaşam"}, {"page": 4, "title": "Dilimizin Zenginlikleri & Öğrenci Kaleminden", "tag": "Kültür & Sanat"}, {"page": 5, "title": "Yaşam Becerileri & Ailemle Eğitim Yolculuğum", "tag": "Hayatın İçinden"}, {"page": 6, "title": "Projeler & Kulüpler Günlüğü (ÇEDES)", "tag": "Üreten Okul"}, {"page": 7, "title": "Ayın Gülümseten Anları & 1 Dakika Röportaj", "tag": "Okulun Sesi"}, {"page": 8, "title": "Eğlence & Bulmaca Köşesi", "tag": "Oyun Zamanı"}, {"page": 9, "title": "Okulumuzun Gizemi, Canlı QR & Takvim", "tag": "Keşfet & Planla"}, {"page": 10, "title": "Doğum Günü Panosu & Veli Rehberlik Kartı", "tag": "Ailemiz"}, {"page": 11, "title": "Mini İngilizce Köşesi & Ayın Bilim Olayı", "tag": "Dil & Bilim"}, {"page": 12, "title": "Belirli Günler Panosu & Okul İçi Kareler", "tag": "Anılar & Künye"}];
   const TOTAL = PAGES.length;
 
-  let currentPage = 1; // 1-based
+  let currentPage = 1;
   let isDoubleMode = window.innerWidth >= 900;
   let soundEnabled = true;
-  let zoom = 1;
-  let panX = 0;
-  let panY = 0;
+  let zoom = 1, panX = 0, panY = 0;
+  let isFlipping = false;
+  let flipTimer = null;
 
   const spreadEl = document.getElementById("spread");
   const bookContainer = document.getElementById("bookContainer");
@@ -564,7 +500,7 @@
 
   pageSlider.max = TOTAL;
 
-  // Web Audio subtle page flip sound (no external audio file needed)
+  // Realistic paper turn sound using Web Audio API
   let audioCtx = null;
   function playFlipSound() {
     if (!soundEnabled) return;
@@ -575,18 +511,20 @@
         audioCtx = new AC();
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
-      const dur = 0.08;
+      const dur = 0.14;
       const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
       const data = buf.getChannelData(0);
       for (let i = 0; i < data.length; i++) {
-        const env = Math.sin((i / data.length) * Math.PI);
-        data[i] = (Math.random() * 2 - 1) * env * 0.12;
+        const t = i / data.length;
+        const env = Math.sin(t * Math.PI) * (1 - t * 0.4);
+        data[i] = (Math.random() * 2 - 1) * env * 0.14;
       }
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
       const filter = audioCtx.createBiquadFilter();
       filter.type = "bandpass";
-      filter.frequency.value = 1400;
+      filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(2200, audioCtx.currentTime + dur);
       src.connect(filter);
       filter.connect(audioCtx.destination);
       src.start();
@@ -617,81 +555,199 @@
   }
 
   function resetZoom() {
-    zoom = 1;
-    panX = 0;
-    panY = 0;
+    zoom = 1; panX = 0; panY = 0;
     applyTransform(false);
   }
 
-  function render(direction) {
-    const pages = getSpreadPages(currentPage);
-    currentPage = pages[0];
-    resetZoom();
-
-    spreadEl.className = "spread" + (pages.length === 2 ? " double" : "");
-    if (direction === "next") {
-      void spreadEl.offsetWidth;
-      spreadEl.classList.add("flip-next");
-    } else if (direction === "prev") {
-      void spreadEl.offsetWidth;
-      spreadEl.classList.add("flip-prev");
-    }
-
-    spreadEl.innerHTML = pages.map(num => `
-      <div class="page-slot">
-        <img src="${PAGES[num - 1]}" alt="Sayfa ${num}" draggable="false">
-      </div>
-    `).join("");
-
+  function updateUI(pages) {
     pageIndicator.textContent = pages.length === 2
       ? `${pages[0]}-${pages[1]} / ${TOTAL}`
       : `${pages[0]} / ${TOTAL}`;
-    pageSlider.value = currentPage;
-
+    pageSlider.value = pages[0];
     btnPrev.disabled = pages[0] <= 1;
     btnNext.disabled = pages[pages.length - 1] >= TOTAL;
-
     modeLabel.textContent = isDoubleMode ? "Çift Sayfa" : "Tek Sayfa";
     btnMode.classList.toggle("active", isDoubleMode);
     btnSound.classList.toggle("active", soundEnabled);
 
     document.querySelectorAll(".toc-item").forEach(el => {
-      const p = Number(el.dataset.page);
-      el.classList.toggle("active", pages.includes(p));
+      el.classList.toggle("active", pages.includes(Number(el.dataset.page)));
     });
     document.querySelectorAll(".thumb-card").forEach(el => {
-      const p = Number(el.dataset.page);
-      el.classList.toggle("active", pages.includes(p));
+      el.classList.toggle("active", pages.includes(Number(el.dataset.page)));
     });
+  }
+
+  function renderStatic(pages) {
+    spreadEl.className = "spread" + (pages.length === 2 ? " double" : "");
+    spreadEl.innerHTML = pages.map(num => `
+      <div class="page-slot">
+        <img src="${PAGES[num - 1]}" alt="Sayfa ${num}" draggable="false">
+      </div>
+    `).join("");
+    updateUI(pages);
+  }
+
+  // Realistic 3D Page Flip Animation
+  function flipTo(targetPage, direction) {
+    const oldPages = getSpreadPages(currentPage);
+    const newPages = getSpreadPages(targetPage);
+    if (oldPages.join(",") === newPages.join(",")) return;
+
+    if (flipTimer) {
+      clearTimeout(flipTimer);
+      flipTimer = null;
+      isFlipping = false;
+    }
+
+    currentPage = newPages[0];
+    resetZoom();
+
+    if (!direction) {
+      renderStatic(newPages);
+      return;
+    }
+
+    playFlipSound();
+    isFlipping = true;
+
+    const DURATION = 620;
+
+    // Case 1: Double-page to Double-page 3D fold across center spine
+    if (oldPages.length === 2 && newPages.length === 2) {
+      spreadEl.className = "spread double";
+      const baseLeft = direction === "next" ? oldPages[0] : newPages[0];
+      const baseRight = direction === "next" ? newPages[1] : oldPages[1];
+      const leafFront = direction === "next" ? oldPages[1] : oldPages[0];
+      const leafBack = direction === "next" ? newPages[0] : newPages[1];
+
+      spreadEl.innerHTML = `
+        <div class="page-slot"><img src="${PAGES[baseLeft - 1]}" alt="Sayfa ${baseLeft}"></div>
+        <div class="page-slot"><img src="${PAGES[baseRight - 1]}" alt="Sayfa ${baseRight}"></div>
+        <div class="under-shadow ${direction === "next" ? "right-side" : "left-side"}" id="underShadow"></div>
+        <div class="flip-leaf ${direction === "next" ? "left-origin turning-next" : "right-origin turning-prev"}" id="flipLeaf">
+          <div class="flip-face front"><img src="${PAGES[leafFront - 1]}" alt=""></div>
+          <div class="flip-face back"><img src="${PAGES[leafBack - 1]}" alt=""></div>
+        </div>
+      `;
+
+      const leaf = document.getElementById("flipLeaf");
+      const shadow = document.getElementById("underShadow");
+      leaf.style.transform = "rotateY(0deg)";
+      shadow.style.opacity = "1";
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          leaf.style.transition = `transform ${DURATION}ms cubic-bezier(0.32, 0.72, 0.22, 1)`;
+          leaf.style.transform = direction === "next" ? "rotateY(-180deg)" : "rotateY(180deg)";
+          shadow.style.opacity = "0";
+        });
+      });
+
+      updateUI(newPages);
+      flipTimer = setTimeout(() => {
+        renderStatic(newPages);
+        isFlipping = false;
+        flipTimer = null;
+      }, DURATION + 30);
+      return;
+    }
+
+    // Case 2: Single-page (mobile) or cover-to-spread 3D book turn
+    const isSingleToSingle = oldPages.length === 1 && newPages.length === 1;
+    if (isSingleToSingle) {
+      spreadEl.className = "spread";
+      if (direction === "next") {
+        // New page underneath, old page swings open to the left (-125deg)
+        spreadEl.innerHTML = `
+          <div class="page-slot"><img src="${PAGES[newPages[0] - 1]}" alt="Sayfa ${newPages[0]}"></div>
+          <div class="under-shadow full-side" id="underShadow"></div>
+          <div class="flip-leaf single-origin turning-next" id="flipLeaf">
+            <div class="flip-face front"><img src="${PAGES[oldPages[0] - 1]}" alt=""></div>
+            <div class="flip-face back" style="background:#f3f4f6;"></div>
+          </div>
+        `;
+        const leaf = document.getElementById("flipLeaf");
+        const shadow = document.getElementById("underShadow");
+        leaf.style.transform = "rotateY(0deg)";
+        shadow.style.opacity = "0.95";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            leaf.style.transition = `transform ${DURATION}ms cubic-bezier(0.32, 0.72, 0.22, 1), opacity ${DURATION}ms ease`;
+            leaf.style.transform = "rotateY(-120deg)";
+            leaf.style.opacity = "0.15";
+            shadow.style.opacity = "0";
+          });
+        });
+      } else {
+        // Old page underneath, previous page swings back in from -120deg to 0deg
+        spreadEl.innerHTML = `
+          <div class="page-slot"><img src="${PAGES[oldPages[0] - 1]}" alt="Sayfa ${oldPages[0]}"></div>
+          <div class="under-shadow full-side" id="underShadow"></div>
+          <div class="flip-leaf single-origin turning-prev" id="flipLeaf">
+            <div class="flip-face front"><img src="${PAGES[newPages[0] - 1]}" alt=""></div>
+            <div class="flip-face back" style="background:#f3f4f6;"></div>
+          </div>
+        `;
+        const leaf = document.getElementById("flipLeaf");
+        const shadow = document.getElementById("underShadow");
+        leaf.style.transform = "rotateY(-120deg)";
+        leaf.style.opacity = "0.35";
+        shadow.style.opacity = "0.9";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            leaf.style.transition = `transform ${DURATION}ms cubic-bezier(0.22, 0.8, 0.28, 1), opacity ${DURATION * 0.7}ms ease`;
+            leaf.style.transform = "rotateY(0deg)";
+            leaf.style.opacity = "1";
+            shadow.style.opacity = "0";
+          });
+        });
+      }
+
+      updateUI(newPages);
+      flipTimer = setTimeout(() => {
+        renderStatic(newPages);
+        isFlipping = false;
+        flipTimer = null;
+      }, DURATION + 30);
+      return;
+    }
+
+    // Cover (1 page) <-> Double spread transition
+    renderStatic(newPages);
+    spreadEl.style.transition = "none";
+    spreadEl.style.transform = direction === "next" ? "rotateY(-22deg) scale(0.96)" : "rotateY(22deg) scale(0.96)";
+    spreadEl.style.opacity = "0.5";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        spreadEl.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease";
+        spreadEl.style.transform = "rotateY(0deg) scale(1)";
+        spreadEl.style.opacity = "1";
+      });
+    });
+    isFlipping = false;
   }
 
   function goNext() {
     const pages = getSpreadPages(currentPage);
     const last = pages[pages.length - 1];
-    if (last < TOTAL) {
-      currentPage = last + 1;
-      playFlipSound();
-      render("next");
-    }
+    if (last < TOTAL) flipTo(last + 1, "next");
   }
 
   function goPrev() {
     const pages = getSpreadPages(currentPage);
     const first = pages[0];
     if (first > 1) {
-      currentPage = isDoubleMode ? Math.max(1, first - 2) : first - 1;
-      if (isDoubleMode && first === 2) currentPage = 1;
-      playFlipSound();
-      render("prev");
+      let target = isDoubleMode ? Math.max(1, first - 2) : first - 1;
+      if (isDoubleMode && first === 2) target = 1;
+      flipTo(target, "prev");
     }
   }
 
   function goToPage(p) {
     const target = Math.max(1, Math.min(TOTAL, p));
     const dir = target > currentPage ? "next" : (target < currentPage ? "prev" : "");
-    currentPage = target;
-    if (dir) playFlipSound();
-    render(dir);
+    flipTo(target, dir);
   }
 
   // Build TOC & Thumbnails
@@ -732,17 +788,15 @@
   btnCloseDrawer.addEventListener("click", closeDrawer);
   drawerBackdrop.addEventListener("click", closeDrawer);
 
-  // Thumbnails toggle
   btnThumbs.addEventListener("click", () => {
     const open = thumbBar.classList.toggle("open");
     btnThumbs.classList.toggle("active", open);
   });
 
-  // Mode, Sound, Fullscreen
   btnMode.addEventListener("click", () => {
     isDoubleMode = !isDoubleMode;
-    render("");
-    showToast(isDoubleMode ? "Çift sayfa dergi görünümü" : "Tek sayfa görünümü");
+    renderStatic(getSpreadPages(currentPage));
+    showToast(isDoubleMode ? "Çift sayfa 3D dergi görünümü" : "Tek sayfa 3D görünümü");
   });
 
   btnSound.addEventListener("click", () => {
@@ -759,12 +813,14 @@
     }
   });
 
-  // Navigation buttons & slider
   btnPrev.addEventListener("click", goPrev);
   btnNext.addEventListener("click", goNext);
-  pageSlider.addEventListener("input", (e) => goToPage(Number(e.target.value)));
+  pageSlider.addEventListener("input", (e) => {
+    const target = Number(e.target.value);
+    currentPage = getSpreadPages(target)[0];
+    renderStatic(getSpreadPages(currentPage));
+  });
 
-  // Zoom buttons
   document.getElementById("btnZoomIn").addEventListener("click", () => {
     zoom = Math.min(3.5, +(zoom + 0.35).toFixed(2));
     applyTransform(false);
@@ -776,15 +832,14 @@
   });
   document.getElementById("btnZoomReset").addEventListener("click", resetZoom);
 
-  // Keyboard navigation
   window.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === "PageDown") goNext();
     else if (e.key === "ArrowLeft" || e.key === "PageUp") goPrev();
     else if (e.key === "Home") goToPage(1);
     else if (e.key === "End") goToPage(TOTAL);
     else if (e.key === "Escape") { closeDrawer(); resetZoom(); }
-    else if (e.key === "+" || e.key === "=") { zoom = Math.min(3.5, +(zoom + 0.3).toFixed(2)); applyTransform(false); }
-    else if (e.key === "-") { zoom = Math.max(1, +(zoom - 0.3).toFixed(2)); if (zoom === 1) { panX = 0; panY = 0; } applyTransform(false); }
+    else if (e.key === "+" || e.key === "=") { zoom = Math.min(3.5, +(zoom + 0.35).toFixed(2)); applyTransform(false); }
+    else if (e.key === "-") { zoom = Math.max(1, +(zoom - 0.35).toFixed(2)); if (zoom === 1) { panX = 0; panY = 0; } applyTransform(false); }
   });
 
   // Mouse drag pan & double-click zoom
@@ -811,7 +866,6 @@
     else { zoom = 2; applyTransform(false); }
   });
 
-  // Mouse wheel zoom with Ctrl
   viewport.addEventListener("wheel", (e) => {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
@@ -822,7 +876,7 @@
     }
   }, { passive: false });
 
-  // Touch swipe, pinch-to-zoom, and drag-to-pan (Android/iOS friendly)
+  // Touch swipe, pinch-to-zoom, and drag-to-pan
   let touchStartX = 0, touchStartY = 0, touchMode = "", pinchStartDist = 0, pinchStartZoom = 1, lastTap = 0;
   viewport.addEventListener("touchstart", (e) => {
     if (e.touches.length === 2) {
@@ -877,9 +931,8 @@
     touchMode = "";
   });
 
-  // Initial render
-  render("");
-  setTimeout(() => showToast("Sayfaları çevirmek için kaydırın veya ok tuşlarını kullanın"), 500);
+  renderStatic(getSpreadPages(currentPage));
+  setTimeout(() => showToast("3D Dergi Modu • Sayfaları çevirmek için kaydırın"), 500);
 })();
 </script>
 </body>
